@@ -462,7 +462,6 @@ class OrderParams:
     auction_duration: Optional[int] = None
     auction_start_price: Optional[int] = None
     auction_end_price: Optional[int] = None
-    # trigger price type: 0=Oracle (default), 1=Last (perp/spot base)
 
     def set_spot(self):
         self.market_type = MarketType.Spot()
@@ -516,7 +515,6 @@ class ModifyOrderParams:
     auction_start_price: Optional[int] = None
     auction_end_price: Optional[int] = None
     policy: Optional[ModifyOrderPolicy] = None
-    # trigger price type: 0=Oracle, 1=Last; None=carry existing bit
 
 
 @dataclass
@@ -889,7 +887,7 @@ class SpotMarketAccount:
     fuel_boost_insurance: Optional[int] = None
     token_program_flag: int = 0
     pool_id: int = 0
-    # last fill price — trigger source for Last orders (PRICE_PRECISION, 0 = no fills)
+    # last fill price (recorded/display; not a trigger source — oracle-only)
     last_fill_price: int = 0
     padding: list[int] = field(default_factory=lambda: [0] * 42)
 
