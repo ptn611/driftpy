@@ -417,17 +417,6 @@ class OrderTriggerCondition:
     TriggeredBelow = constructor()
 
 
-class TriggerPriceType(py_enum.IntEnum):
-    """Mirror of Rust TriggerPriceType / TS TriggerPriceType (Order.flags[1] bit 6).
-
-    IntEnum (not sumtypes) so raw ints keep comparing equal: existing
-    `== 0` / `== 1` checks and bit-packing code work unchanged.
-    """
-
-    Oracle = 0
-    Last = 1
-
-
 @_rust_enum
 class MarketType:
     Spot = constructor()
@@ -474,7 +463,6 @@ class OrderParams:
     auction_start_price: Optional[int] = None
     auction_end_price: Optional[int] = None
     # trigger price type: 0=Oracle (default), 1=Last (perp/spot base)
-    trigger_price_type: Optional[TriggerPriceType] = None
 
     def set_spot(self):
         self.market_type = MarketType.Spot()
@@ -529,7 +517,6 @@ class ModifyOrderParams:
     auction_end_price: Optional[int] = None
     policy: Optional[ModifyOrderPolicy] = None
     # trigger price type: 0=Oracle, 1=Last; None=carry existing bit
-    trigger_price_type: Optional[TriggerPriceType] = None
 
 
 @dataclass
@@ -729,8 +716,6 @@ class Order:
     posted_slot_tail: int
     bit_flags: int
     padding: list[int] = field(default_factory=lambda: [0] * 1)
-    # 0=Oracle, 1=Last (packed flags[1] bit 6); default Oracle keeps old decodes working
-    trigger_price_type: TriggerPriceType = TriggerPriceType.Oracle
 
 
 @dataclass
