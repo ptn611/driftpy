@@ -60,6 +60,7 @@ def pack_order_params(p):
     out += opt_bytes(p.get("auction_duration"), 1)
     out += opt_bytes(p.get("auction_start_price"), 8, signed=True)
     out += opt_bytes(p.get("auction_end_price"), 8, signed=True)
+    out += opt_bytes(p.get("callback_rate"), 2)
     return out
 
 def pack_std_tail(p):

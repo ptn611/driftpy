@@ -462,6 +462,7 @@ class OrderParams:
     auction_duration: Optional[int] = None
     auction_start_price: Optional[int] = None
     auction_end_price: Optional[int] = None
+    callback_rate: Optional[int] = None
 
     def set_spot(self):
         self.market_type = MarketType.Spot()
@@ -514,6 +515,7 @@ class ModifyOrderParams:
     auction_duration: Optional[int] = None
     auction_start_price: Optional[int] = None
     auction_end_price: Optional[int] = None
+    callback_rate: Optional[int] = None
     policy: Optional[ModifyOrderPolicy] = None
 
 

@@ -206,6 +206,15 @@ def decode_order_params(buffer: bytes) -> OrderParams:
             debug_read(8, "auction_end_price"), "little", signed=True
         )
 
+    callback_rate_present = _validate_option_tag(
+        int.from_bytes(debug_read(1, "callback_rate_present"), "little"),
+        "callback_rate",
+    )
+    callback_rate = None
+    if callback_rate_present == 1:
+        callback_rate = int.from_bytes(
+            debug_read(2, "callback_rate"), "little"
+        )
 
     return OrderParams(
         order_type=order_type,
@@ -226,6 +235,7 @@ def decode_order_params(buffer: bytes) -> OrderParams:
         auction_duration=auction_duration,
         auction_start_price=auction_start_price,
         auction_end_price=auction_end_price,
+        callback_rate=callback_rate,
     )
 
 
@@ -585,6 +595,12 @@ def decode_order_params_with_size(buffer: bytes) -> tuple[OrderParams, int]:
     if auction_end_present == 1:
         auction_end_price = int.from_bytes(read(8, "auction_end_price"), "little", signed=True)
 
+    callback_rate_present = _validate_option_tag(
+        int.from_bytes(read(1, "field"), "little"), "callback_rate"
+    )
+    callback_rate = None
+    if callback_rate_present == 1:
+        callback_rate = int.from_bytes(read(2, "callback_rate"), "little")
 
     return OrderParams(
         order_type=order_type,
@@ -605,4 +621,5 @@ def decode_order_params_with_size(buffer: bytes) -> tuple[OrderParams, int]:
         auction_duration=auction_duration,
         auction_start_price=auction_start_price,
         auction_end_price=auction_end_price,
+        callback_rate=callback_rate,
     ), offset
