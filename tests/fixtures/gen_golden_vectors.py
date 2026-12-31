@@ -446,7 +446,7 @@ doc = {
     "router_vectors": router_vectors,
 }
 
-OUT.write_text(json.dumps(doc, indent=1, sort_keys=True))
+OUT.write_text(json.dumps(doc, indent=2, sort_keys=True) + "\n")
 print(f"wrote {OUT} ({OUT.stat().st_size} bytes)")
 print("standard:", len(standard), "| delegate:", len(delegate), "| trigger:", len(trigger),
       "| abnormal:", len(abnormal), "| order_flags_python:", len(order_flags_python))
