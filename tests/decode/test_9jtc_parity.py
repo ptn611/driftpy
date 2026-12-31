@@ -8,7 +8,7 @@ HEX = Path(__file__).resolve().parents[3] / "drift-rs" / "res" / "9Jtc.hex"
 
 def test_9jtc_hex_decode_user_tail_fields():
     buf = bytes.fromhex(HEX.read_text().strip())
-    assert len(buf) == 4104
+    assert len(buf) == 5128
     # pre-check tail layout mới có mặt (pool_id@4098 v.v. đọc được, không lệch offset)
     u = decode_user(buf)
     # giá trị tail thực của fixture này: account cũ, chưa đụng lp/pool
