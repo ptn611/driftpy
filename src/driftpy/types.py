@@ -407,6 +407,8 @@ class OrderType:
     TriggerMarket = constructor()
     TriggerLimit = constructor()
     Oracle = constructor()
+    TrailingStop = constructor()
+    TriggerTrailingStop = constructor()
 
 
 @_rust_enum
@@ -715,6 +717,10 @@ class Order:
     auction_duration: int
     posted_slot_tail: int
     bit_flags: int
+    trailing_price: int = 0
+    callback_rate: int = 0
+    oracle_sequence: int = 0
+    trigger_activation_slot: int = 0
     padding: list[int] = field(default_factory=lambda: [0] * 1)
 
 

@@ -20,7 +20,7 @@ def test_decode_user_offline_matches_fixture(idx):
     accounts = golden()["user_account"]
     v = accounts[idx]
     buf = bytes.fromhex(v["hex"])
-    assert len(buf) == 4104
+    assert len(buf) == 5128
     u = decode_user(buf)
     assert u.pool_id == v["pool_id"]
     assert type(u.margin_mode).__name__.rsplit(".", 1)[-1] == {
@@ -43,17 +43,17 @@ def test_negative_stored_flags_order_type_invalid():
     )
     buf = bytearray(bytes.fromhex(v["hex"]))
     f0 = 8 + 1184 + 85  # orders[0].flags[0] — offset_of(User,orders)=1184 (pin drift-rs)
-    buf[f0] = (buf[f0] & ~0b0001_1100) | (5 << 2)
+    buf[f0] = (buf[f0] & ~0b0001_1100) | (7 << 2)
     u = decode_user(bytes(buf))
     # grep-source-first đã chốt (decode/user.py:158-161): unpack None -> SKIP order,
-    # KHÔNG panic; orders list rỗng
+    # KHÔNG panic; orders list rỗng (discriminant 7 invalid; 5/6 are trailing stops)
     assert u.orders == []
 
 
 def test_negative_stored_flags_margin_mode_reserved():
     v = golden()["user_account"][0]
     buf = bytearray(bytes.fromhex(v["hex"]))
-    flags_off = 8 + 4091  # User.flags[0] — offset_of(User,flags)=4091 (PACKING_PLAN §3.1)
+    flags_off = 8 + 4091 + 1024  # User.flags[0] (shifted by Order 88->120 expansion) — offset_of(User,flags)=4091 (PACKING_PLAN §3.1)
     # set margin_mode bits (bits1-2) to 0b11 = discriminant 3 → on-chain
     # MarginMode::try_from returns Err → off-chain decode must raise, not
     # silently fall back to Default.
@@ -64,6 +64,6 @@ def test_negative_stored_flags_margin_mode_reserved():
 
 def test_negative_short_buffer_fail_closed():
     good = bytes.fromhex(golden()["user_account"][0]["hex"])
-    for cut in (100, 4000, 4103):
+    for cut in (100, 5000, 5127):
         with pytest.raises(Exception):
             decode_user(good[:cut])

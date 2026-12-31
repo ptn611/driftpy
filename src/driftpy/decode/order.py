@@ -26,7 +26,7 @@ ORDER_FLAGS_LAYOUT = {
     "BIT_FLAGS_BYTE": 2,
 }
 
-ORDER_SIZE_BYTES = 88
+ORDER_SIZE_BYTES = 120
 ORDER_FLAGS_COUNT = 3
 
 
@@ -47,6 +47,8 @@ ORDER_TYPE_VARIANTS = [
     OrderType.TriggerMarket(),
     OrderType.TriggerLimit(),
     OrderType.Oracle(),
+    OrderType.TrailingStop(),
+    OrderType.TriggerTrailingStop(),
 ]
 
 ORDER_TRIGGER_CONDITION_VARIANTS = [

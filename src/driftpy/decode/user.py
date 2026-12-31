@@ -44,8 +44,8 @@ def read_bigint64le(buffer, offset: Literal, signed: bool):
 
 
 def decode_user(buffer: bytes) -> UserAccount:
-    if len(buffer) < 4104:
-        raise ValueError(f"user buffer too short: {len(buffer)} < 4104")
+    if len(buffer) < 5128:
+        raise ValueError(f"user buffer too short: {len(buffer)} < 5128")
     offset = 8
     authority = Pubkey(buffer[offset : offset + 32])
     offset += 32
@@ -177,6 +177,10 @@ def decode_user(buffer: bytes) -> UserAccount:
         user_order_id = read_uint8(buffer, offset + 82)
         auction_duration = read_uint8(buffer, offset + 83)
         posted_slot_tail = read_uint8(buffer, offset + 84)
+        trailing_price = read_bigint64le(buffer, offset + 88, False)
+        callback_rate = read_bigint64le(buffer, offset + 96, False)
+        oracle_sequence = read_bigint64le(buffer, offset + 104, False)
+        trigger_activation_slot = read_bigint64le(buffer, offset + 112, False)
         bit_flags = unpacked["bit_flags"]
         offset += ORDER_SIZE_BYTES
 
@@ -210,6 +214,10 @@ def decode_user(buffer: bytes) -> UserAccount:
                 auction_duration=auction_duration,
                 bit_flags=bit_flags,
                 posted_slot_tail=posted_slot_tail,
+                trailing_price=trailing_price,
+                callback_rate=callback_rate,
+                oracle_sequence=oracle_sequence,
+                trigger_activation_slot=trigger_activation_slot,
                 padding=[0],
             )
         )
