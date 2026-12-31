@@ -1,7 +1,7 @@
 """3d — filter-consumption: memcmp constants CHỌN ĐÚNG account (r150/v153).
-Packed tail (2b16c79/8db3de8): idle @4093 / has_open_order @4095 /
-has_open_auction @4097 / pool_id @4098 / lp-ts byte3 @4011.
-margin_mode nằm trong flags@4099 bits1-2 (bit0 = margin_trading_enabled)."""
+Packed tail: idle @5117 / has_open_order @5119 /
+has_open_auction @5121 / pool_id @5122 / lp-ts byte3 @5035.
+margin_mode nằm trong flags@5123 bits1-2 (bit0 = margin_trading_enabled)."""
 import json
 from pathlib import Path
 
@@ -11,7 +11,7 @@ from driftpy.decode.user import decode_user
 
 FIXTURE = Path(__file__).resolve().parents[2] / "tests" / "fixtures" / "golden_vectors.json"
 OFF_IDLE, OFF_OPEN_ORDER, OFF_AUCTION, OFF_LP_TS_B3, OFF_POOL_ID = (
-    4093, 4095, 4097, 4011, 4098,
+    5117, 5119, 5121, 5035, 5122,
 )
 
 
@@ -26,10 +26,10 @@ def build_user_bytes(idle=0, open_order=1, auction=1, lp_b3=99, pool_id=7,
     buf[OFF_AUCTION] = auction
     buf[OFF_POOL_ID] = pool_id
     assert 0 <= margin_mode <= 2, "on-chain MarginMode::try_from rejects >=3"
-    buf[4_099] = buf[4_099] & ~0b0000_0110 | ((margin_mode & 0b11) << 1)
-    old = int.from_bytes(buf[4008:4016], "little", signed=True)
+    buf[5123] = buf[5123] & ~0b0000_0110 | ((margin_mode & 0b11) << 1)
+    old = int.from_bytes(buf[5032:5040], "little", signed=True)
     new = (old & ~0xFF000000) | (lp_b3 << 24)
-    buf[4008:4016] = int(new & (2**64 - 1)).to_bytes(8, "little", signed=False)
+    buf[5032:5040] = int(new & (2**64 - 1)).to_bytes(8, "little", signed=False)
     return bytes(buf)
 
 
